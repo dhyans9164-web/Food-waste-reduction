@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge — Rescue Surplus Food, Nourish Communities</title>
+  <meta name="description" content="FoodBridge connects local restaurants, grocers, and donors with shelters and food banks to eliminate food waste in real time." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8FAF7',
+          },
+          boxShadow: {
+            'soft': '0 14px 36px -12px rgba(6, 78, 59, 0.12)',
+            'card': '0 4px 24px -4px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #F8FAF7;
+      color: #1E293B;
+    }
+
+    /* Subtle eco dot pattern in hero */
+    .hero-bg {
+      background-color: #F8FAF7;
+      background-image:
+        radial-gradient(rgba(5, 150, 105, 0.13) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(245, 158, 11, 0.09) 1.25px, #F8FAF7 1.25px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Modal & form switch animations */
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-enter {
+      animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .form-fade {
+      animation: fadeSlide 0.2s ease-out forwards;
+    }
+
+    /* Brief highlight pulse when live counter ticks */
+    @keyframes metricFlash {
+      0% {
+        color: #059669;
+        transform: scale(1.03);
+      }
+      100% {
+        color: #0F172A;
+        transform: scale(1);
+      }
+    }
+    .tick-flash {
+      display: inline-block;
+      animation: metricFlash 0.65s ease-out;
+    }
+
+    /* Toast animation */
+    @keyframes toastSlide {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .toast-enter {
+      animation: toastSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 border-b border-emerald-100/90 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-4">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <i data-lucide="sprout" class="h-5 w-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display text-xl font-extrabold tracking-tight text-slate-900">
+              Food<span class="text-emerald-600">Bridge</span>
+            </span>
+            <span class="hidden sm:block text-[11px] font-medium text-slate-500">Surplus to Sustenance</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+          <a href="#impact" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">
+            Live Impact
+          </a>
+          <a href="#how-it-works" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">
+            How It Works
+          </a>
+          <a href="#partners" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">
+            For Partners
+          </a>
+        </nav>
+
+        <!-- Auth Buttons + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            data-auth-trigger="login"
+            class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            <i data-lucide="log-in" class="h-4 w-4"></i>
+            <span>Login</span>
+          </button>
+
+          <button
+            type="button"
+            data-auth-trigger="signup"
+            class="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          >
+            <i data-lucide="user-plus" class="h-4 w-4"></i>
+            <span>Sign Up</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            <i id="mobile-menu-icon" data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Collapsible Menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 py-3 pb-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
+          <a href="#impact" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Live Impact</a>
+          <a href="#how-it-works" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">How It Works</a>
+          <a href="#partners" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">For Partners</a>
+          <div class="grid grid-cols-2 gap-2 pt-3">
+            <button
+              type="button"
+              data-auth-trigger="login"
+              class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-emerald-50"
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              data-auth-trigger="signup"
+              class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+            >
+              Sign Up
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="hero-bg relative overflow-hidden border-b border-emerald-100 py-14 sm:py-20 lg:py-24">
+      <!-- Soft Ambient Glows -->
+      <div aria-hidden="true" class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-emerald-200/40 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+
+          <!-- Left Column: Mission Copy & Primary CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+              </span>
+              Community Food Rescue Network
+            </div>
+
+            <h1 class="font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.08]">
+              Rescue Surplus Food.
+              <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
+                Feed Local Families.
+              </span>
+            </h1>
+
+            <p class="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed">
+              Every day, tons of fresh, edible food go to waste while local shelters struggle to meet demand. FoodBridge connects restaurants, grocers, and bakeries with nearby NGOs in real time—turning surplus into nourishment.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <button
+                type="button"
+                data-auth-trigger="signup"
+                data-auth-role="donor"
+                class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 py-3.5 text-base font-semibold text-white shadow-soft transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+              >
+                <i data-lucide="heart-handshake" class="h-5 w-5"></i>
+                <span>Start Donating</span>
+              </button>
+
+              <button
+                type="button"
+                data-auth-trigger="signup"
+                data-auth-role="receiver"
+                class="inline-flex items-center justify-center gap-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 px-6 py-3.5 text-base font-semibold text-amber-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-amber-100 hover:border-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+              >
+                <i data-lucide="map-pin" class="h-5 w-5 text-amber-600"></i>
+                <span>Find Food Near Me</span>
+              </button>
+            </div>
+
+            <!-- Secondary Quick Login Link + Trust Highlights -->
+            <div class="pt-2 space-y-3">
+              <p class="text-sm text-slate-500">
+                Already have a donor or shelter account?
+                <button
+                  type="button"
+                  data-auth-trigger="login"
+                  class="font-semibold text-emerald-700 underline-offset-4 hover:text-emerald-800 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+                >
+                  Login to your dashboard →
+                </button>
+              </p>
+
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500">
+                <span class="inline-flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="h-4 w-4 text-emerald-600"></i>
+                  Verified NGOs & Shelters
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <i data-lucide="zap" class="h-4 w-4 text-amber-500"></i>
+                  Real-Time Pickup Alerts
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <i data-lucide="leaf" class="h-4 w-4 text-emerald-600"></i>
+                  100% Free for Communities
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Mission Showcase Card -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md">
+              <div aria-hidden="true" class="absolute -right-4 -top-4 h-full w-full rounded-3xl bg-gradient-to-br from-emerald-500/15 to-amber-400/20 rotate-2"></div>
+
+              <div class="relative rounded-3xl border border-emerald-100 bg-white p-6 shadow-soft">
+                <!-- Visual Header Card -->
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 p-6 text-white">
+                  <svg aria-hidden="true" class="absolute -right-6 -top-6 h-36 w-36 opacity-15" viewBox="0 0 120 120" fill="none">
+                    <circle cx="70" cy="40" r="46" stroke="white" stroke-width="10"/>
+                    <circle cx="28" cy="94" r="20" fill="white"/>
+                  </svg>
+
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+                      Live Dispatch Feed
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-100">
+                      <span class="h-2 w-2 rounded-full bg-amber-300 animate-pulse"></span>
+                      Active Today
+                    </span>
+                  </div>
+
+                  <h2 class="mt-4 font-display text-xl font-bold">Zero Waste, Maximum Reach</h2>
+                  <p class="mt-1 text-xs text-emerald-100/90">
+                    Seamless handoffs from commercial kitchens to neighborhood tables.
+                  </p>
+
+                  <div class="mt-5 grid grid-cols-3 gap-2 text-center text-[11px]">
+                    <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+                      <i data-lucide="package-plus" class="mx-auto mb-1 h-4 w-4 text-amber-300"></i>
+                      <span class="font-semibold block">Post Surplus</span>
+                    </div>
+                    <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+                      <i data-lucide="bell-ring" class="mx-auto mb-1 h-4 w-4 text-amber-300"></i>
+                      <span class="font-semibold block">NGO Claims</span>
+                    </div>
+                    <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+                      <i data-lucide="truck" class="mx-auto mb-1 h-4 w-4 text-amber-300"></i>
+                      <span class="font-semibold block">Picked Up</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sample Rescue Activity -->
+                <div class="mt-4 space-y-3">
+                  <div class="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                        <i data-lucide="croissant" class="h-5 w-5"></i>
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900">Sunrise Bakery • 24 lbs</p>
+                        <p class="text-xs text-slate-500">Artisan loaves & pastries</p>
+                      </div>
+                    </div>
+                    <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                      Claimed
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between rounded-2xl border border-emerald-100 bg-emerald-50/60 p-3.5">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                        <i data-lucide="salad" class="h-5 w-5"></i>
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900">GreenLeaf Market • 45 lbs</p>
+                        <p class="text-xs text-slate-500">Fresh produce crates • 0.7 mi</p>
+                      </div>
+                    </div>
+                    <span class="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800">
+                      Available
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LIVE IMPACT COUNTER SECTION
+    ========================================================== -->
+    <section id="impact" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Title -->
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <span class="h-2 w-2 rounded-full bg-emerald-600 animate-pulse"></span>
+              Real-Time Impact Tracker
+            </span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Every Rescued Bite Adds Up
+            </h2>
+          </div>
+          <p class="text-sm text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="activity" class="h-4 w-4 text-emerald-600"></i>
+            Live telemetry updating across local rescue hubs
+          </p>
+        </div>
+
+        <!-- 4 Key Statistics Grid -->
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- Stat 1: Pounds of Food Saved (Live Incrementing) -->
+          <article class="group relative overflow-hidden rounded-2xl border-2 border-emerald-200 bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-soft">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 transition group-hover:bg-emerald-600 group-hover:text-white">
+                <i data-lucide="scale" class="h-6 w-6"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 border border-emerald-200">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                LIVE
+              </span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Pounds of Food Saved</p>
+            <p class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span id="counter-pounds">248,640</span><span class="text-emerald-600">+</span>
+            </p>
+            <p class="mt-2 text-xs font-medium text-emerald-700">Prevented from local landfills</p>
+          </article>
+
+          <!-- Stat 2: Meals Distributed -->
+          <article class="group relative overflow-hidden rounded-2xl border border-amber-200/80 bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-soft">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 transition group-hover:bg-amber-500 group-hover:text-white">
+                <i data-lucide="utensils" class="h-6 w-6"></i>
+              </div>
+              <span class="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800">
+                +1.2k today
+              </span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Meals Distributed</p>
+            <p class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span id="counter-meals">207,200</span><span class="text-amber-500">+</span>
+            </p>
+            <p class="mt-2 text-xs font-medium text-slate-500">Delivered warm & fresh</p>
+          </article>
+
+          <!-- Stat 3: Active Local Donors -->
+          <article class="group relative overflow-hidden rounded-2xl border border-emerald-100 bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-soft">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 transition group-hover:bg-teal-600 group-hover:text-white">
+                <i data-lucide="store" class="h-6 w-6"></i>
+              </div>
+              <span class="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800">
+                Verified
+              </span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Active Local Donors</p>
+            <p class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span id="counter-donors">418</span>
+            </p>
+            <p class="mt-2 text-xs font-medium text-slate-500">Restaurants, grocers & bakeries</p>
+          </article>
+
+          <!-- Stat 4: Partner Shelters -->
+          <article class="group relative overflow-hidden rounded-2xl border border-emerald-100 bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-soft">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 transition group-hover:bg-orange-500 group-hover:text-white">
+                <i data-lucide="building-2" class="h-6 w-6"></i>
+              </div>
+              <span class="rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-800">
+                24/7 Network
+              </span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Partner Shelters</p>
+            <p class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span id="counter-shelters">164</span>
+            </p>
+            <p class="mt-2 text-xs font-medium text-slate-500">Food banks & community kitchens</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOW IT WORKS SECTION
+    ========================================================== -->
+    <section id="how-it-works" class="border-y border-emerald-100 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-800">
+            Simple 3-Step Bridge
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            From Surplus Kitchen to Community Table
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600">
+            Designed for busy restaurant managers and volunteer shelter coordinators—no phone tag or spreadsheets required.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <article class="rounded-2xl border border-emerald-100 bg-canvas p-7 transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white font-display font-extrabold text-lg">
+              1
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold text-slate-900">Post Available Surplus</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Donors log item type, quantity, and pickup window in under a minute right before closing or stock rotation.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-amber-100 bg-canvas p-7 transition duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500 text-white font-display font-extrabold text-lg">
+              2
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold text-slate-900">Instant Shelter Matching</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Verified partner shelters and food banks receive real-time feed alerts and claim the pickup with one click.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-canvas p-7 transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-600 text-white font-display font-extrabold text-lg">
+              3
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold text-slate-900">Tracked Pickup & Impact</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Volunteers collect the donation on time, donors get instant impact receipts, and meals reach families safely.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PARTNER CALLOUT BANNER
+    ========================================================== -->
+    <section id="partners" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 p-8 sm:p-12 text-white shadow-soft">
+          <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div class="max-w-2xl">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
+                Ready to turn your surplus into community impact?
+              </h2>
+              <p class="mt-2.5 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+                Join hundreds of local bakeries, grocery stores, and non-profit shelters already building a zero-waste neighborhood.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              <button
+                type="button"
+                data-auth-trigger="signup"
+                data-auth-role="donor"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              >
+                <i data-lucide="sparkles" class="h-4 w-4"></i>
+                <span>Create Free Account</span>
+              </button>
+              <button
+                type="button"
+                data-auth-trigger="login"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span>Partner Login</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-emerald-900/10 bg-emerald-950 text-emerald-100">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white">
+            <i data-lucide="sprout" class="h-5 w-5"></i>
+          </div>
+          <span class="font-display text-lg font-extrabold text-white">FoodBridge</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-emerald-200/80">
+          <a href="#impact" class="hover:text-white transition">Live Impact</a>
+          <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+          <button type="button" data-auth-trigger="login" class="hover:text-white transition">Login</button>
+          <button type="button" data-auth-trigger="signup" class="hover:text-white transition">Create Account</button>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-emerald-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-300/75">
+        <p>© 2026 FoodBridge Initiative. Fighting hunger and food waste together.</p>
+        <p>Protected under Good Samaritan Food Donation standards.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE LOGIN / SIGN-UP MODAL OVERLAY
+  ========================================================== -->
+  <div
+    id="auth-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+  >
+    <!-- Backdrop (clicking outside closes modal) -->
+    <div id="auth-backdrop" class="fixed inset-0 bg-slate-950/55 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Card -->
+    <div class="modal-enter relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-2xl">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-slate-100 px-6 pt-5 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <i data-lucide="sprout" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <h2 id="auth-modal-title" class="font-display text-lg font-extrabold text-slate-900">
+              Welcome to FoodBridge
+            </h2>
+            <p id="auth-modal-subtitle" class="text-xs text-slate-500">
+              Sign in to access your rescue dashboard
+            </p>
+          </div>
+        </div>
+
+        <!-- Close (X) Button -->
+        <button
+          id="auth-close-btn"
+          type="button"
+          aria-label="Close authentication modal"
+          class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        >
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <!-- Segmented Toggle Switch (Login vs Create Account) -->
+        <div role="tablist" aria-label="Authentication Mode" class="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100 p-1">
+          <button
+            id="mode-login-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="login-form"
+            class="rounded-xl bg-white py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            Login
+          </button>
+
+          <button
+            id="mode-signup-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="signup-form"
+            class="rounded-xl py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            Create Account
+          </button>
+        </div>
+
+        <!-- FORM 1: LOGIN FORM -->
+        <form id="login-form" role="tabpanel" aria-labelledby="mode-login-btn" class="form-fade mt-5 space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Email Address
+            </label>
+            <div class="relative mt-1.5">
+              <i data-lucide="mail" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+              <input
+                id="login-email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@organization.org"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="login-password" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+                Password
+              </label>
+              <button type="button" id="forgot-pw-btn" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+                Forgot password?
+              </button>
+            </div>
+            <div class="relative mt-1.5">
+              <i data-lucide="lock" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+              <input
+                id="login-password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+              <button
+                type="button"
+                data-toggle-password="login-password"
+                aria-label="Show or hide password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              >
+                <i data-lucide="eye" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          >
+            <span>Sign In to Dashboard</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </form>
+
+        <!-- FORM 2: CREATE ACCOUNT FORM -->
+        <form id="signup-form" role="tabpanel" aria-labelledby="mode-signup-btn" class="hidden form-fade mt-5 space-y-4">
+          <div>
+            <label for="signup-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Full Name
+            </label>
+            <div class="relative mt-1.5">
+              <i data-lucide="user" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+              <input
+                id="signup-name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Alex Rivera"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+            </div>
+          </div>
+
+          <!-- Account Type Selector: Donor vs Receiver -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Account Type
+            </span>
+            <div class="mt-1.5 grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="accountType" value="donor" checked class="peer sr-only" />
+                <div class="flex items-center gap-2.5 rounded-xl border-2 border-slate-200 bg-white p-3 transition peer-checked:border-emerald-600 peer-checked:bg-emerald-50/60 hover:border-emerald-300">
+                  <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                    <i data-lucide="store" class="h-4 w-4"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <span class="block text-xs font-bold text-slate-900">Donor</span>
+                    <span class="block text-[10px] text-slate-500">Share surplus</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="accountType" value="receiver" class="peer sr-only" />
+                <div class="flex items-center gap-2.5 rounded-xl border-2 border-slate-200 bg-white p-3 transition peer-checked:border-amber-500 peer-checked:bg-amber-50/60 hover:border-amber-300">
+                  <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+                    <i data-lucide="hand-heart" class="h-4 w-4"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <span class="block text-xs font-bold text-slate-900">Receiver</span>
+                    <span class="block text-[10px] text-slate-500">NGO / Shelter</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="signup-email" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Email Address
+            </label>
+            <div class="relative mt-1.5">
+              <i data-lucide="mail" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+              <input
+                id="signup-email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@organization.org"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="signup-password" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Password
+            </label>
+            <div class="relative mt-1.5">
+              <i data-lucide="lock" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+              <input
+                id="signup-password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="Minimum 6 characters"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+              <button
+                type="button"
+                data-toggle-password="signup-password"
+                aria-label="Show or hide password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              >
+                <i data-lucide="eye" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          >
+            <span>Create Free Account</span>
+            <i data-lucide="check-circle-2" class="h-4 w-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST FEEDBACK CONTAINER
+  ========================================================== -->
+  <div
+    id="toast-container"
+    aria-live="polite"
+    aria-atomic="true"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:px-0"
+  ></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: COUNTERS, AUTH MODAL & INTERACTIONS
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // 1. LIVE IMPACT COUNTERS (Initial count-up + live interval)
+      // ---------------------------------------------------------
+      const stats = {
+        pounds: 248640,
+        meals: 207200,
+        donors: 418,
+        shelters: 164
+      };
+
+      const poundsEl = document.getElementById('counter-pounds');
+      const mealsEl = document.getElementById('counter-meals');
+      const donorsEl = document.getElementById('counter-donors');
+      const sheltersEl = document.getElementById('counter-shelters');
+
+      function animateCountUp(el, target, duration = 1100) {
+        const startTime = performance.now();
+        function frame(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(target * eased).toLocaleString();
+          if (progress < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            el.textContent = target.toLocaleString();
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      // Run initial smooth count-up when Impact section enters viewport
+      let hasCountedUp = false;
+      const impactObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hasCountedUp) {
+              hasCountedUp = true;
+              animateCountUp(poundsEl, stats.pounds);
+              animateCountUp(mealsEl, stats.meals);
+              animateCountUp(donorsEl, stats.donors, 900);
+              animateCountUp(sheltersEl, stats.shelters, 900);
+              impactObserver.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      impactObserver.observe(document.getElementById('impact'));
+
+      // Live interval: slightly increments "Pounds of Food Saved" every 3.5 seconds
+      setInterval(() => {
+        if (!hasCountedUp) return;
+        const addedPounds = Math.floor(Math.random() * 5) + 2; // +2 to +6 lbs
+        stats.pounds += addedPounds;
+        poundsEl.textContent = stats.pounds.toLocaleString();
+
+        // Trigger subtle pulse animation on update
+        poundsEl.classList.remove('tick-flash');
+        void poundsEl.offsetWidth; // Force reflow to restart animation
+        poundsEl.classList.add('tick-flash');
+      }, 3500);
+
+      // ---------------------------------------------------------
+      // 2. TOAST NOTIFICATION HELPER
+      // ---------------------------------------------------------
+      const toastContainer = document.getElementById('toast-container');
+
+      function showToast(title, message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-enter pointer-events-auto flex items-start gap-3 rounded-2xl border border-emerald-200 bg-white p-4 shadow-xl';
+        toast.setAttribute('role', 'status');
+        toast.innerHTML = `
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+            <i data-lucide="check-circle-2" class="h-5 w-5"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-display text-sm font-bold text-slate-900"></p>
+            <p class="mt-0.5 text-xs text-slate-600 leading-relaxed"></p>
+          </div>
+          <button type="button" aria-label="Close notification" class="toast-close rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        `;
+        toast.querySelector('p:first-child').textContent = title;
+        toast.querySelector('p:last-child').textContent = message;
+
+        toastContainer.appendChild(toast);
+        lucide.createIcons({ nodes: [toast] });
+
+        const close = () => {
+          toast.classList.add('opacity-0', 'translate-y-2', 'transition', 'duration-200');
+          setTimeout(() => toast.remove(), 200);
+        };
+        toast.querySelector('.toast-close').addEventListener('click', close);
+        setTimeout(close, 4200);
+      }
+
+      // ---------------------------------------------------------
+      // 3. AUTHENTICATION MODAL & FORM TOGGLE LOGIC
+      // ---------------------------------------------------------
+      const authModal = document.getElementById('auth-modal');
+      const authBackdrop = document.getElementById('auth-backdrop');
+      const authCloseBtn = document.getElementById('auth-close-btn');
+      const modalTitle = document.getElementById('auth-modal-title');
+      const modalSubtitle = document.getElementById('auth-modal-subtitle');
+
+      const modeLoginBtn = document.getElementById('mode-login-btn');
+      const modeSignupBtn = document.getElementById('mode-signup-btn');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+
+      let lastFocusedElement = null;
+
+      function setAuthMode(mode, preselectedRole = null) {
+        const isLogin = mode === 'login';
+
+        modeLoginBtn.setAttribute('aria-selected', String(isLogin));
+        modeSignupBtn.setAttribute('aria-selected', String(!isLogin));
+
+        if (isLogin) {
+          modeLoginBtn.className = 'rounded-xl bg-white py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+          modeSignupBtn.className = 'rounded-xl py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+          loginForm.classList.remove('hidden');
+          signupForm.classList.add('hidden');
+          modalTitle.textContent = 'Welcome Back';
+          modalSubtitle.textContent = 'Sign in to access your FoodBridge dashboard';
+        } else {
+          modeSignupBtn.className = 'rounded-xl bg-white py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+          modeLoginBtn.className = 'rounded-xl py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+          signupForm.classList.remove('hidden');
+          loginForm.classList.add('hidden');
+          modalTitle.textContent = 'Create Your Account';
+          modalSubtitle.textContent = 'Join local donors and shelters fighting food waste';
+
+          if (preselectedRole) {
+            const roleRadio = signupForm.querySelector(`input[name="accountType"][value="${preselectedRole}"]`);
+            if (roleRadio) roleRadio.checked = true;
+          }
+        }
+      }
+
+      function openAuthModal(mode = 'login', role = null) {
+        lastFocusedElement = document.activeElement;
+        closeMobileMenu();
+        setAuthMode(mode, role);
+        authModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+
+        // Focus first visible input smoothly
+        const firstInput = mode === 'login'
+          ? document.getElementById('login-email')
+          : document.getElementById('signup-name');
+        setTimeout(() => firstInput.focus(), 50);
+      }
+
+      function closeAuthModal() {
+        authModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      // Bind all Login & Sign-Up buttons (Navbar, Hero, Footer, Banner)
+      document.querySelectorAll('[data-auth-trigger]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-auth-trigger');
+          const role = btn.getAttribute('data-auth-role');
+          openAuthModal(mode, role);
+        });
+      });
+
+      // Modal toggle buttons
+      modeLoginBtn.addEventListener('click', () => setAuthMode('login'));
+      modeSignupBtn.addEventListener('click', () => setAuthMode('signup'));
+
+      // Close modal via X button, clicking outside (backdrop), or Escape key
+      authCloseBtn.addEventListener('click', closeAuthModal);
+      authBackdrop.addEventListener('click', closeAuthModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !authModal.classList.contains('hidden')) {
+          closeAuthModal();
+        }
+      });
+
+      // Show / Hide password toggles
+      document.querySelectorAll('[data-toggle-password]').forEach((toggleBtn) => {
+        toggleBtn.addEventListener('click', () => {
+          const input = document.getElementById(toggleBtn.dataset.togglePassword);
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          toggleBtn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" class="h-4 w-4"></i>`;
+          lucide.createIcons({ nodes: [toggleBtn] });
+        });
+      });
+
+      // Form submissions (front-end validation + realistic feedback)
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        loginForm.reset();
+        closeAuthModal();
+        showToast('Signed In Successfully', `Welcome back, ${email}. Redirecting to your dashboard...`);
+      });
+
+      signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('signup-name').value.trim();
+        const role = signupForm.querySelector('input[name="accountType"]:checked').value;
+        const roleLabel = role === 'donor' ? 'Food Donor' : 'Receiver / Shelter';
+
+        // Reflect new partner live in the counters
+        if (role === 'donor') {
+          stats.donors += 1;
+          donorsEl.textContent = stats.donors.toLocaleString();
+        } else {
+          stats.shelters += 1;
+          sheltersEl.textContent = stats.shelters.toLocaleString();
+        }
+
+        signupForm.reset();
+        closeAuthModal();
+        showToast('Account Created!', `Welcome to FoodBridge, ${name}! Your ${roleLabel} profile is ready.`);
+      });
+
+      document.getElementById('forgot-pw-btn').addEventListener('click', () => {
+        const email = document.getElementById('login-email').value.trim();
+        showToast(
+          'Password Reset',
+          email
+            ? `If an account exists for ${email}, a reset link has been sent.`
+            : 'Enter your email address above, then click Forgot password.'
+        );
+      });
+
+      // ---------------------------------------------------------
+      // 4. MOBILE MENU TOGGLE
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+      function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuIcon.setAttribute('data-lucide', 'menu');
+        lucide.createIcons({ nodes: [mobileMenuBtn] });
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isClosed = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isClosed);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isClosed));
+        mobileMenuIcon.setAttribute('data-lucide', isClosed ? 'x' : 'menu');
+        lucide.createIcons({ nodes: [mobileMenuBtn] });
+      });
+
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // ---------------------------------------------------------
+      // 5. INITIALIZE ICONS
+      // ---------------------------------------------------------
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+/* ==========================================================================
+   FoodBridge — Modular UI Stylesheet (css/style.css)
+   Complements Tailwind CSS with eco-conscious design tokens, custom
+   typography utilities, layered card surfaces, and accessible status badges.
+   ========================================================================== */
+
+/* 1. Google Fonts Import
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+/* 2. Design Tokens (CSS Custom Properties)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Typography */
+  --fb-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fb-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Eco-Conscious Color Palette */
+  --fb-bg-canvas: #F7FAF7;
+  --fb-surface: #FFFFFF;
+  --fb-surface-muted: #F8FAFC;
+
+  /* Forest & Emerald Greens */
+  --fb-forest-950: #022C22;
+  --fb-forest-900: #064E3B;
+  --fb-emerald-700: #047857;
+  --fb-emerald-600: #059669;
+  --fb-emerald-500: #10B981;
+
+  /* Warm Amber Accents */
+  --fb-amber-700: #B45309;
+  --fb-amber-500: #F59E0B;
+  --fb-amber-400: #FBBF24;
+
+  /* Charcoal & Slate Text Hierarchy */
+  --fb-ink-primary: #0F172A;
+  --fb-ink-secondary: #334155;
+  --fb-ink-muted: #64748B;
+
+  /* Borders & Focus States */
+  --fb-border-subtle: rgba(15, 23, 42, 0.07);
+  --fb-border-eco: rgba(6, 78, 59, 0.12);
+  --fb-border-hover: rgba(5, 150, 105, 0.28);
+  --fb-focus-ring: rgba(5, 150, 105, 0.35);
+
+  /* Layered Ambient Shadows */
+  --fb-shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 20px -4px rgba(6, 78, 59, 0.06);
+  --fb-shadow-card-hover:
+    0 4px 8px rgba(15, 23, 42, 0.05),
+    0 16px 32px -8px rgba(6, 78, 59, 0.12);
+
+  /* Radii */
+  --fb-radius-sm: 0.5rem;
+  --fb-radius-md: 0.875rem;
+  --fb-radius-lg: 1.25rem;
+  --fb-radius-pill: 9999px;
+
+  /* Transitions */
+  --fb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fb-transition-fast: 180ms var(--fb-ease-out);
+  --fb-transition-card: 260ms var(--fb-ease-out);
+}
+
+/* 3. Base Document & Accessible Focus Defaults
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--fb-font-sans);
+  background-color: var(--fb-bg-canvas);
+  color: var(--fb-ink-primary);
+  line-height: 1.6;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--fb-emerald-600);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--fb-focus-ring);
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.22);
+  color: var(--fb-forest-950);
+}
+
+/* 4. Custom Typography Utility Classes
+   -------------------------------------------------------------------------- */
+.fb-heading-display {
+  font-family: var(--fb-font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--fb-ink-primary);
+}
+
+.fb-heading-section {
+  font-family: var(--fb-font-display);
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  color: var(--fb-ink-primary);
+}
+
+.fb-heading-card {
+  font-family: var(--fb-font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--fb-ink-primary);
+}
+
+.fb-body-lead {
+  font-family: var(--fb-font-sans);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--fb-ink-secondary);
+}
+
+.fb-body-text {
+  font-family: var(--fb-font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--fb-ink-secondary);
+}
+
+.fb-caption-meta {
+  font-family: var(--fb-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fb-ink-muted);
+}
+
+.fb-text-eco-gradient {
+  background: linear-gradient(135deg, var(--fb-emerald-600) 0%, #0D9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 5. Modern Card Components (.custom-card)
+   -------------------------------------------------------------------------- */
+.custom-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--fb-surface);
+  border: 1px solid var(--fb-border-subtle);
+  border-radius: var(--fb-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--fb-shadow-card);
+  transition:
+    transform var(--fb-transition-card),
+    box-shadow var(--fb-transition-card),
+    border-color var(--fb-transition-card),
+    background-color var(--fb-transition-fast);
+  will-change: transform;
+}
+
+.custom-card:hover {
+  transform: translateY(-4px) scale(1.008);
+  border-color: var(--fb-border-hover);
+  box-shadow: var(--fb-shadow-card-hover);
+}
+
+/* Subtle eco-tinted variant for featured or dashboard cards */
+.custom-card--eco {
+  border-color: var(--fb-border-eco);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FCF9 100%);
+}
+
+/* Muted variant for claimed/archived cards */
+.custom-card--muted {
+  background-color: var(--fb-surface-muted);
+  border-color: rgba(15, 23, 42, 0.06);
+  opacity: 0.92;
+}
+
+.custom-card--muted:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--fb-shadow-card);
+}
+
+/* Optional inner layout helpers for crisp alignment */
+.custom-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.custom-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+}
+
+.custom-card__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.custom-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* 6. Vibrant Status Badges (.status-badge)
+   High-contrast semi-transparent fills paired with saturated WCAG AA/AAA text.
+   -------------------------------------------------------------------------- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: var(--fb-radius-pill);
+  padding: 0.35rem 0.75rem;
+  font-family: var(--fb-font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color var(--fb-transition-fast), border-color var(--fb-transition-fast);
+}
+
+/* Base dot indicator rendered automatically via ::before */
+.status-badge::before {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: var(--fb-radius-pill);
+  flex-shrink: 0;
+  background-color: currentColor;
+}
+
+/* Opt-out hook if an icon is used instead of the dot */
+.status-badge--no-dot::before {
+  display: none;
+}
+
+/* Variant: Available (Emerald / Green + live pulse) */
+.badge-available {
+  background-color: rgba(16, 185, 129, 0.13);
+  border-color: rgba(5, 150, 105, 0.25);
+  color: #065F46;
+}
+
+.badge-available::before {
+  background-color: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  animation: fb-pulse-emerald 1.8s infinite;
+}
+
+/* Variant: Claimed (Amber / Orange + gentle live pulse) */
+.badge-claimed {
+  background-color: rgba(245, 158, 11, 0.15);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #92400E;
+}
+
+.badge-claimed::before {
+  background-color: #F59E0B;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+  animation: fb-pulse-amber 2.2s infinite;
+}
+
+/* Variant: Completed (Soft Sky-Blue / Handoff Confirmed) */
+.badge-completed {
+  background-color: rgba(14, 165, 233, 0.12);
+  border-color: rgba(2, 132, 199, 0.22);
+  color: #075985;
+}
+
+.badge-completed::before {
+  background-color: #0284C7;
+}
+
+/* Variant: Expired (Crimson / Red) */
+.badge-expired {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(220, 38, 38, 0.24);
+  color: #991B1B;
+}
+
+.badge-expired::before {
+  background-color: #DC2626;
+}
+
+/* 7. Micro-Interaction Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes fb-pulse-emerald {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes fb-pulse-amber {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 5px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+/* 8. Eco Scrollbar & Motion Accessibility
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #A7F3D0;
+  border-radius: var(--fb-radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #34D399;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .custom-card,
+  .status-badge {
+    transition: none;
+  }
+
+  .custom-card:hover {
+    transform: none;
+  }
+
+  .badge-available::before,
+  .badge-claimed::before {
+    animation: none;
+  }
+}
